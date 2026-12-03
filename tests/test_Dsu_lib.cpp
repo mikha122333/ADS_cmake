@@ -53,7 +53,7 @@ TEST(dsu_tests, test_find_5) {
     d1.t_union(10, 7);
     for (size_t i = 1; i < 7; i++) {
         EXPECT_EQ(d1.find(i), i);
-    };
+    }
     EXPECT_EQ(d1.find(10), 7);
     EXPECT_EQ(d1.find(8), 7);
     EXPECT_EQ(d1.find(7), 7);

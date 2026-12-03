@@ -9,7 +9,6 @@ class Dsu {
     size_t _size;
     size_t* _rank;
  public:
-
      explicit Dsu(size_t size);
      ~Dsu();
      void t_union(size_t first, size_t second);
