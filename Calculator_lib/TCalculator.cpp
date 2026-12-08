@@ -1,6 +1,7 @@
 // Copyright 2026 Ryabov M
 
 #include"../Calculator_lib/TCalculator.h"
+#include<string>
 
 double my_fact(size_t var) {
     double res = 1;
@@ -73,11 +74,11 @@ void Expression::push_this_lexem(const std::string& expression,
         _expr.push_back(Lexem(name, lex_t)); break;
     case unoperator:
         name = "-";
-        _expr.push_back(Lexem(name, lex_t,0,3)); break;
+        _expr.push_back(Lexem(name, lex_t, 0, 3)); break;
     }
 }
 size_t Expression::i_of_next_lexem(Type_lexem t_lex,
-    size_t cur_i,const std::string& expression)const noexcept {
+    size_t cur_i, const std::string& expression)const noexcept {
     size_t i = cur_i;
     switch (t_lex) {
     case func: i += 3; break;
@@ -91,20 +92,27 @@ bool Expression::is_pair_valid(Type_lexem first, Type_lexem second)
 const noexcept {
     bool res = 0;
     switch (first) {
-    case variable: if (second == toperator || second == closed_brecket)
-        res = 1; break;
-    case constant: if (second == toperator || second == closed_brecket)
-        res = 1; break;
+    case variable: if (second == toperator || second == closed_brecket) {
+        res = 1;
+    } break;
+    case constant: if (second == toperator || second == closed_brecket) {
+        res = 1;
+    } break;
     case toperator: if (second != toperator && second != closed_brecket &&
-        second != unoperator)
-        res = 1; break;
-    case func: if (second == open_brecket) res = 1; break;
-    case open_brecket: if (second != toperator && second != closed_brecket)
-        res = 1; break;
-    case closed_brecket: if (second == toperator || second == closed_brecket)
-        res = 1; break;
+        second != unoperator) {
+        res = 1;
+    } break;
+    case func: if (second == open_brecket) { res = 1; } break;
+    case open_brecket: if (second != toperator && second != closed_brecket) {
+        res = 1;
+    } break;
+    case closed_brecket: if (second == toperator || second == closed_brecket) {
+        res = 1;
+    } break;
     case unoperator:if (second != toperator && second != closed_brecket &&
-        second != unoperator) res = 1; break;
+        second != unoperator) {
+        res = 1;
+    } break;
     }
     return res;
 }
@@ -122,8 +130,7 @@ const {
         } else if (expression[i2] == '.') {
             if (have_point) {
                 return -1;
-            }
-            else {
+            } else {
                 res++;
                 have_point = 1;
             }
@@ -152,8 +159,8 @@ bool Expression::is_trigonom_func(const std::string& expression,
         }
     }
             break;
-    case 'T': if ((num_in_str + 2) < expression.size()
-        && expression[num_in_str + 1] == 'a' &&
+    case 'T': if ((num_in_str + 2) < expression.size() &&
+        expression[num_in_str + 1] == 'a' &&
         expression[num_in_str + 2] == 'n')
         res = true;
         break;
@@ -174,13 +181,14 @@ Type_lexem Expression::what_lexem(const std::string& expression,
     case '^':res = toperator; break;
     case'(':res = open_brecket; break;
     case ')':res = closed_brecket; break;
-    default:if (is_trigonom_func(expression, num_in_str)) res = func;
-           else if (how_long_constan(expression, num_in_str) != -1)
-        res = constant;
-           else if (std::isalpha(expression[num_in_str]) &&
-               std::islower(expression[num_in_str]))
+    default:
+        if (is_trigonom_func(expression, num_in_str)) res = func;
+        else if (how_long_constan(expression, num_in_str) != -1)
+            res = constant;
+        else if (std::isalpha(expression[num_in_str]) &&
+            std::islower(expression[num_in_str]))
         res = variable;
-           else throw std::logic_error("unknown thing");
+        else throw std::logic_error("unknown thing");
         break;
     }
     return res;
@@ -201,7 +209,7 @@ void Expression::parse(const std::string& expression) {
         _user_consts.pop_front();
     if (expression.empty())
         throw std::logic_error("empty exp");
-    Type_lexem prev,cur;
+    Type_lexem prev, cur;
     size_t i = 0;
     try {
         if (expression[0] == '-')
@@ -211,17 +219,17 @@ void Expression::parse(const std::string& expression) {
     } catch (const std::logic_error& e) {
         throw std::logic_error("wrong input in start");
     }
-    if(cur == closed_brecket || cur == toperator)
+    if (cur == closed_brecket || cur == toperator)
         throw std::logic_error("wrong input in start");
     push_this_lexem(expression, cur, i);
-    if(cur==variable)
+    if (cur == variable)
         _user_consts.push_back({ expression[i], 0 });
     i = i_of_next_lexem(cur, i, expression);
     int breckets_counter = cur == open_brecket;
     while (i < expression.size() && breckets_counter >= 0) {
         prev = cur;
         try {
-            if (expression[i] == '-' && prev==open_brecket)
+            if (expression[i] == '-' && prev == open_brecket)
                 cur = unoperator;
             else
                 cur = what_lexem(expression, i);
@@ -326,7 +334,7 @@ double Expression::calculate()const {
             res.push(-res.pop());
         }
         if ((*it)._type == toperator) {
-            double s = res.pop(), f = res.pop(),l_res;
+            double s = res.pop(), f = res.pop(), l_res;
             switch ((*it)._name[0]) {
             case '-':l_res = f - s; break;
             case '+':l_res = f + s; break;

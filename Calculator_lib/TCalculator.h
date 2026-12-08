@@ -59,6 +59,7 @@ class Expression {
     bool is_var_in_vec(char var)const noexcept;
 
     void construct_polish_rew();
+
  public:
      explicit Expression(const std::string& expr);
      double calculate()const;
