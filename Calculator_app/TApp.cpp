@@ -4,16 +4,18 @@
 #include <string>
 #include <memory>
 #include <limits>
-#include <cstdlib>    
-#include <utility>    
+#include <cstdlib>
+#include <utility>
 #include "../Calculator_lib/TCalculator.h"
+#include"../Calculator_app/TApp.h"
 
 void clear_input() {
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
 
-double get_value(const Vector<std::pair<char, double>>& assigned, char name, bool& found) {
+double get_value(const Vector<std::pair<char,
+    double>>& assigned, char name, bool& found) {
     for (size_t i = 0; i < assigned.size(); ++i) {
         if (assigned[i].first == name) {
             found = true;
@@ -54,8 +56,7 @@ int main() {
 
         if (needed.size() == 0) {
             std::cout << " (No variables needed)\n";
-        }
-        else {
+        } else {
             std::cout << " Variables:\n";
             for (size_t i = 0; i < needed.size(); ++i) {
                 bool found = false;
@@ -90,11 +91,11 @@ int main() {
             std::getline(std::cin, new_expr);
             if (new_expr.empty()) continue;
             try {
-                std::unique_ptr<Expression> fresh = std::make_unique<Expression>(new_expr);
+                std::unique_ptr<Expression> fresh =
+                    std::make_unique<Expression>(new_expr);
                 work = std::move(fresh);
                 expr = new_expr;
 
-                // ИСПРАВЛЕНИЕ: просто обнуляем вектор целиком
                 needed = Vector<char>();
                 work->variables_needed(needed);
                 assigned = Vector<std::pair<char, double>>();
@@ -108,7 +109,8 @@ int main() {
 
         if (choice == 2) {
             if (needed.size() == 0) {
-                std::cout << "\n No variables needed for this expression. Press Enter...";
+                std::cout << 
+                    "\n No variables needed for this expression. Press Enter";
                 std::cin.get();
                 continue;
             }
@@ -129,7 +131,8 @@ int main() {
 
                     if (input.empty()) {
                         if (found) break;
-                        std::cout << "   (Value required, please enter a number)\n";
+                        std::cout <<
+                            "   (Value required, please enter a number)\n";
                         continue;
                     }
 
@@ -162,11 +165,15 @@ int main() {
             for (size_t i = 0; i < needed.size(); ++i) {
                 bool found = false;
                 get_value(assigned, needed[i], found);
-                if (!found) { all_set = false; break; }
+                if (!found) {
+                    all_set = false; break;
+                }
             }
 
             if (needed.size() > 0 && !all_set) {
-                std::cout << "\n Warning: Some variables are not set (they will be treated as 0).\n";
+                std::cout <<
+                    "\n Warning: Some variables are not se\
+t (they will be treated as 0).\n";
                 std::cout << " Calculate anyway? (1 - Yes, 0 - No): ";
                 int conf;
                 if (!(std::cin >> conf) || conf != 1) {
