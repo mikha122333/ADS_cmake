@@ -102,7 +102,9 @@ const noexcept {
         second != unoperator) {
         res = 1;
     } break;
-    case func: if (second == open_brecket) { res = 1; } break;
+    case func: if (second == open_brecket) {
+        res = 1;
+    } break;
     case open_brecket: if (second != toperator && second != closed_brecket) {
         res = 1;
     } break;
@@ -161,8 +163,9 @@ bool Expression::is_trigonom_func(const std::string& expression,
             break;
     case 'T': if ((num_in_str + 2) < expression.size() &&
         expression[num_in_str + 1] == 'a' &&
-        expression[num_in_str + 2] == 'n')
+        expression[num_in_str + 2] == 'n') {
         res = true;
+    }
         break;
     }
     return res;
