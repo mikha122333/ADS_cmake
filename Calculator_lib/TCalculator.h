@@ -3,6 +3,7 @@
 // Copyright 2026 Ryabov M
 
 #include<string>
+#include<utility>
 #include"../List_lib/TList.h"
 #include"../WIP_on_mass/TStack.h"
 #include"../lib_TVector/Vector.h"
