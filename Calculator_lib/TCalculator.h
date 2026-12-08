@@ -20,8 +20,8 @@ double my_fact(size_t var);
 
 double TSin(double var);
 double TCos(double var);
-double TTan(double var) { return TSin(var) / TCos(var); }
-double TCot(double var) { return TCos(var) /TSin(var); }
+inline double TTan(double var) { return TSin(var) / TCos(var); }
+inline double TCot(double var) { return TCos(var) /TSin(var); }
 
 struct Lexem {
     std::string _name;
@@ -61,6 +61,7 @@ class Expression {
     void construct_polish_rew();
 
  public:
+     void variables_needed(Vector<char>& res)const noexcept;
      explicit Expression(const std::string& expr);
      double calculate()const;
      void user_const_input(char uconst, double val);

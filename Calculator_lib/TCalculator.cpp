@@ -313,7 +313,7 @@ void Expression::user_const_input(char uconst, double val) {
             return;
         }
     }
-    throw std::logic_error("there is no such variable as " + uconst);
+    throw std::logic_error(std::string("there is no such variable as ") + uconst);
 }
 
 double Expression::calculate()const {
@@ -353,4 +353,10 @@ double Expression::calculate()const {
         it++;
     }
     return res.pop();
+}
+
+void Expression::variables_needed(Vector<char>& res)const noexcept {
+    for (int i = 0; i < _user_consts.size(); i++) {
+        res.push_back(_user_consts[i].first);
+    }
 }

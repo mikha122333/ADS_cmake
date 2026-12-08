@@ -1,1 +1,2 @@
 create_executable_project(TCalculator_app)
+add_depend(TCalculator_app TCalculator_lib ../Calculator_lib)
