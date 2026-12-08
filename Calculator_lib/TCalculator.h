@@ -29,8 +29,8 @@ struct Lexem {
     Lexem(std::string name, Type_lexem type,
         double value = DBL_MAX, int priority = -1,
         double(*function)(double) = nullptr):
-        _name(name),_type(type),_value(value),
-        _priority(priority),_function(function){}
+        _name(name), _type(type), _value(value),
+        _priority(priority), _function(function){}
 };
 
 class Expression {

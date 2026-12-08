@@ -13,7 +13,7 @@ double my_fact(size_t var) {
 double TSin(double var) {
     double res = 0;
     double tmp;
-    var =std::remainder(var ,2 * M_PI);
+    var = std::remainder(var , 2 * M_PI);
     for (int n = 0; n < 18; n++) {
         tmp = (std::pow(var, 2 * n + 1)) / (my_fact(2 * n + 1));
         if (n % 2 != 0)
