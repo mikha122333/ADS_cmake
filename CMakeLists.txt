@@ -23,6 +23,8 @@ add_subdirectory(Calculator_lib)
 
 add_subdirectory(List_lib)
 
+add_subdirectory(lib_TVector)
+
 add_subdirectory(WIP_on_mass)
 
 add_subDirectory(Queue_lib)
