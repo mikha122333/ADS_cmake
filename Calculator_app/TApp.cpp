@@ -109,7 +109,7 @@ int main() {
 
         if (choice == 2) {
             if (needed.size() == 0) {
-                std::cout << 
+                std::cout <<
                     "\n No variables needed for this expression. Press Enter";
                 std::cin.get();
                 continue;
@@ -171,9 +171,8 @@ int main() {
             }
 
             if (needed.size() > 0 && !all_set) {
-                std::cout <<
-                    "\n Warning: Some variables are not se\
-t (they will be treated as 0).\n";
+                std::cout << "\n Warning: Some variables are not se";
+                std::cout << "t(they will be treated as 0).\n";
                 std::cout << " Calculate anyway? (1 - Yes, 0 - No): ";
                 int conf;
                 if (!(std::cin >> conf) || conf != 1) {
