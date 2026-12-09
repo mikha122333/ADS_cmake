@@ -63,6 +63,6 @@ class Expression {
  public:
      void variables_needed(Vector<char>& res)const noexcept;
      explicit Expression(const std::string& expr);
-     double calculate()const;
+     double calculate();
      void user_const_input(char uconst, double val);
 };

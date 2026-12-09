@@ -317,7 +317,7 @@ void Expression::user_const_input(char uconst, double val) {
         + uconst);
 }
 
-double Expression::calculate()const {
+double Expression::calculate() {
     auto it = _polish_record_re.begin();
     Stack<double> res(_polish_record_re.size());
     while (it != _polish_record_re.end()) {
