@@ -21,6 +21,8 @@ add_subdirectory(List_lib)
 
 add_subdirectory(WIP_on_mass)
 
+add_subdirectory(Stack_on_List_lib)
+
 add_subDirectory(Queue_lib)
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
