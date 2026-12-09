@@ -41,7 +41,7 @@ class List{
 
          void operator =(const Iterator& other) { _here = other._here; }
 
-         t& operator*() noexcept { return _here->_data; }
+         auto& operator*() noexcept { return (*_here)._data; }
 
          Iterator& operator++() {
              if (_here == nullptr)throw std::out_of_range("iter oof");
@@ -78,7 +78,7 @@ class List{
      };
 
      typedef Iterator<Node<t>> iterator;
-     typedef Iterator<Node<const t>> const_iterator;
+     typedef Iterator<const Node<t>> const_iterator;
 
      iterator begin()  noexcept {
          return iterator(_first);
