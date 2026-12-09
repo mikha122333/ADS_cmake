@@ -24,7 +24,7 @@ class Queue_on_List {
 };
 template<class t>
 Queue_on_List<t>::Queue_on_List(const Queue_on_List<t>& other) {
-    for (auto it = other._data.begin(); it != other._data.end();it++) {
+    for (auto it = other._data.begin(); it != other._data.end(); it++) {
         push((*it));
     }
 }
