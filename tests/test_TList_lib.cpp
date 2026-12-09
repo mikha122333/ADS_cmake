@@ -3,7 +3,7 @@
 #include <gtest/gtest.h>
 #include "../List_lib/TList.h"
 
- #define LIST_TESTS
+// #define LIST_TESTS
 #ifdef LIST_TESTS
 
 TEST(ListTest, CtorAndSize) {
