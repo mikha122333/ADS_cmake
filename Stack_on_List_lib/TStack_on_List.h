@@ -9,7 +9,7 @@ template <typename data_type>
 class Stack_on_List {
     List<data_type> _data;
  public:
-     Stack_on_List() {};
+     Stack_on_List() {}
      Stack_on_List(const Stack_on_List& other);
      ~Stack_on_List() = default;
 
