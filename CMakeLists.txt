@@ -19,6 +19,8 @@ add_subdirectory(main)                # подключаем дополните�
 
 add_subdirectory(List_lib)
 
+add_subdirectory(Queue_on_List_lib)
+
 add_subdirectory(WIP_on_mass)
 
 add_subDirectory(Queue_lib)
