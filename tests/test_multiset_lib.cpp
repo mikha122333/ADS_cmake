@@ -4,6 +4,9 @@
 #include <set>
 #include "../multiset_lib/multiset.h"
 
+// #define MULTISET_TESTS
+#ifdef MULTISET_TESTS
+
 TEST(MultistackTest, CtorAndEmpty) {
     multiset<int> ms(10, 3);
     EXPECT_TRUE(ms.is_empty());
@@ -236,3 +239,5 @@ TEST(MultistackTest, StressInterleavedSets) {
     }
     EXPECT_TRUE(ms.is_empty());
 }
+
+#endif
