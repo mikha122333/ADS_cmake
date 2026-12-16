@@ -45,10 +45,11 @@ TEST(test_stack, is_push_pop_front_okay) {
     Stack<int> tmp(5);
     for (int i = 0; i < 15; i++) {
         tmp.push(i);
-        if(tmp.is_full())
+        if (tmp.is_full()) {
             for (int i2 = 0; i2 < 5; i2++) {
                 EXPECT_EQ(tmp.pop(), i - i2);
             }
+        }
     }
     EXPECT_TRUE(tmp.is_empty());
 }
