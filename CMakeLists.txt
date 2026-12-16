@@ -17,6 +17,8 @@ add_subdirectory(lib_easy_example)    # подключаем дополните�
 
 add_subdirectory(main)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
 
+add_subdirectory(List_lib)
+
 add_subdirectory(WIP_on_mass)
 
 add_subDirectory(Queue_lib)
