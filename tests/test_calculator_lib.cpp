@@ -6,7 +6,7 @@
 #include <stdexcept>
 #include "../Calculator_lib/TCalculator.h"
 
-//#define CALCULATOR_TESTS
+// #define CALCULATOR_TESTS
 #ifdef CALCULATOR_TESTS
 #define TRIG_EPS 1e-10
 
@@ -52,7 +52,8 @@ TEST(CalculatorTest, Trigonometry) {
     EXPECT_NEAR(Expression("Cos(0)").calculate(), std::cos(0.0), TRIG_EPS);
     EXPECT_NEAR(Expression("Sin(0.785398)").calculate(), std::sin(0.785398),
         TRIG_EPS);
-    EXPECT_NEAR(Expression("Cos(0.785398)").calculate(), std::cos(0.785398), TRIG_EPS);
+    EXPECT_NEAR(Expression("Cos(0.785398)").calculate(), std::cos(0.785398),
+        TRIG_EPS);
     EXPECT_NEAR(Expression("Tan(0)").calculate(), std::tan(0.0), TRIG_EPS);
     EXPECT_NEAR(Expression("Cot(0.785398)").calculate(),
         std::cos(0.785398)/std::sin(0.785398), TRIG_EPS);
