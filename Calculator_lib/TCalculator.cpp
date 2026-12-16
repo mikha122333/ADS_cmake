@@ -124,8 +124,6 @@ const {
     int res = 0;
     size_t i2 = i;
     bool have_point = 0;
-    if (i >= expression.size() || !isdigit(expression[i2]))
-        return -1;
     for (; i2 < expression.size(); i2++) {
         if (isdigit(expression[i2])) {
             res++;
@@ -186,7 +184,8 @@ Type_lexem Expression::what_lexem(const std::string& expression,
     case ')':res = closed_brecket; break;
     default:
         if (is_trigonom_func(expression, num_in_str)) res = func;
-        else if (how_long_constan(expression, num_in_str) != -1)
+        else if (isdigit(expression[num_in_str])
+            && how_long_constan(expression, num_in_str) != -1)
             res = constant;
         else if (std::isalpha(expression[num_in_str]) &&
             std::islower(expression[num_in_str]))
@@ -206,10 +205,6 @@ bool Expression::is_var_in_vec(char var)const noexcept {
 }
 
 void Expression::parse(const std::string& expression) {
-    while (!_expr.is_empty())
-        _expr.pop_front();
-    while (!_user_consts.is_empty())
-        _user_consts.pop_front();
     if (expression.empty())
         throw std::logic_error("empty exp");
     Type_lexem prev, cur;
@@ -263,8 +258,6 @@ void Expression::parse(const std::string& expression) {
 }
 
 void Expression::construct_polish_rew() {
-    while (!_polish_record_re.is_empty())
-        _polish_record_re.pop_front();
     Stack<Lexem> tmp(static_cast<size_t>(_expr.size()));
     while (!_expr.is_empty()) {
         Lexem tmp2 = _expr.pop_front();
