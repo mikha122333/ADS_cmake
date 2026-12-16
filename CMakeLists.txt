@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # название проекта
-project(Algorithms-and-Data-Structures)
+project(DataStructure)
 
 # затем следует список инструкций для подключения проектов из подкаталогов
 
@@ -18,6 +18,12 @@ add_subdirectory(lib_easy_example)    # подключаем дополните�
 add_subdirectory(lib_TVector)
 
 add_subdirectory(main)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
+
+add_subdirectory(List_lib)
+
+add_subdirectory(WIP_on_mass)
+
+add_subDirectory(Queue_lib)
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 
