@@ -95,10 +95,8 @@ void multiset<st>::give_empty_to_not_empty(size_t& empt_c, size_t* elem,
                 (static_cast<double>(empt_c)));
             empt[i] += tmp;
             empt_c -= tmp;
+            elem_c -= elem[i];
         }
-    }
-    if (empt_c != 0) {
-        empt[prior_set] += empt_c;
     }
 }
 template<typename st>
